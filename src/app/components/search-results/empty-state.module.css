@@ -1,0 +1,43 @@
+.empty {
+  padding: 3.2rem 2rem;
+  text-align: center;
+  background: var(--token-color-colour-background-secondary);
+  border: 1px dashed var(--token-color-colour-border-decorative);
+}
+
+.title {
+  margin: 0 0 0.8rem;
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: 2rem;
+  color: var(--token-color-colour-brand-purple);
+}
+
+.copy {
+  margin: 0 auto 2rem;
+  max-width: 42rem;
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.button {
+  appearance: none;
+  border: 0;
+  padding: 1rem 1.8rem;
+  background: var(--token-color-colour-brand-red);
+  color: var(--token-color-colour-text-inverted-primary);
+  font: inherit;
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--token-color-colour-text-error);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--token-color-colour-brand-purple);
+  outline-offset: 2px;
+}

@@ -1,0 +1,393 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--token-color-colour-surface-elevation-0);
+  border: 1px solid var(--token-color-colour-border-minimal);
+  border-left: 3px solid var(--token-color-colour-brand-purple);
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--token-color-colour-border-decorative);
+    box-shadow: 0 6px 20px rgba(3, 12, 22, 0.06);
+  }
+}
+
+@media (min-width: 720px) {
+  .card {
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 220px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .card {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+
+.media {
+  position: relative;
+  min-height: 200px;
+  background: var(--token-color-colour-background-secondary);
+}
+
+@media (min-width: 720px) {
+  .media {
+    min-height: 100%;
+  }
+}
+
+.imageButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.imageButton:focus-visible {
+  outline: 2px solid var(--token-color-colour-brand-red);
+  outline-offset: -2px;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.zoomHint {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 2px;
+  background: rgba(56, 18, 70, 0.88);
+  color: var(--token-color-colour-text-inverted-primary);
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .imageButton:hover .zoomHint {
+    background: var(--token-color-colour-brand-red);
+  }
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 200px;
+  height: 100%;
+  padding: 1.6rem;
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.4rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--token-color-colour-background-secondary),
+      var(--token-color-colour-background-secondary) 10px,
+      var(--token-color-colour-background-tertiary) 10px,
+      var(--token-color-colour-background-tertiary) 20px
+    );
+}
+
+.placeholderIcon {
+  font-size: 2rem;
+  color: var(--token-color-colour-text-tertiary);
+  line-height: 1;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 1.8rem 2rem;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      var(--token-color-colour-background-secondary) 160%
+    );
+}
+
+@media (min-width: 900px) {
+  .body {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2.4rem;
+    align-items: stretch;
+  }
+}
+
+.main {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.destination {
+  margin: 0 0 0.6rem;
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.2rem;
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.area {
+  color: var(--token-color-colour-text-tertiary);
+  font-family: "Gotham, Gotham-Book", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.nameBlock {
+  position: relative;
+  margin: 0 0 1.2rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.name,
+.nameButton {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: clamp(1.8rem, 2vw, 2.2rem);
+  line-height: 1.3;
+  height: 1.3em;
+  color: var(--token-color-colour-brand-purple);
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+.nameButton {
+  cursor: help;
+  display: block;
+}
+
+.nameButton:focus-visible {
+  outline: 2px solid var(--token-color-colour-brand-red);
+  outline-offset: 2px;
+}
+
+.nameText {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Portaled tooltip — not clipped by card overflow. */
+.fullNameTooltip {
+  position: fixed;
+  z-index: 2000;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--token-color-colour-border-decorative);
+  background: var(--token-color-colour-surface-elevation-0);
+  color: var(--token-color-colour-text-primary);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  word-break: break-word;
+  box-shadow: 0 10px 28px rgba(3, 12, 22, 0.16);
+  pointer-events: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--token-color-colour-border-decorative);
+  background: var(--token-color-colour-surface-elevation-0);
+  color: var(--token-color-colour-text-primary);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.metaAccent {
+  border-color: rgba(56, 18, 70, 0.25);
+  background: rgba(56, 18, 70, 0.06);
+  color: var(--token-color-colour-brand-purple);
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+}
+
+.metaMuted {
+  border-color: var(--token-color-colour-border-decorative);
+  background: var(--token-color-colour-background-tertiary);
+  color: var(--token-color-colour-text-secondary);
+}
+
+.metaBoard {
+  border-color: rgba(218, 5, 48, 0.2);
+  background: rgba(218, 5, 48, 0.05);
+  color: var(--token-color-colour-brand-red);
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+}
+
+.metaDate {
+  color: var(--token-color-colour-text-info);
+  border-color: rgba(0, 114, 189, 0.25);
+  background: rgba(0, 114, 189, 0.05);
+}
+
+.highlights {
+  margin: 0 0 1.4rem;
+  padding-left: 1.8rem;
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.highlights li {
+  margin-bottom: 0.35rem;
+}
+
+.highlights li::marker {
+  color: var(--token-color-colour-brand-red);
+}
+
+.facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facilities li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--token-color-colour-border-decorative);
+  border-radius: 2px;
+  background: var(--token-color-colour-surface-elevation-0);
+  color: var(--token-color-colour-text-primary);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.noFacilities {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 2px solid var(--token-color-colour-border-decorative);
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.pricing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 15rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--token-color-colour-border-minimal);
+  border-top: 3px solid var(--token-color-colour-brand-red);
+  background: var(--token-color-colour-surface-elevation-0);
+}
+
+@media (min-width: 900px) {
+  .pricing {
+    align-items: flex-end;
+    text-align: right;
+    align-self: stretch;
+    min-width: 16.5rem;
+  }
+}
+
+.priceLabel {
+  margin: 0;
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.perPerson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.priceValue {
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: clamp(2.2rem, 2.4vw, 2.8rem);
+  color: var(--token-color-colour-brand-red);
+  line-height: 1;
+}
+
+.priceUnit {
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.3rem;
+}
+
+.total {
+  margin: 0.4rem 0 0;
+  color: var(--token-color-colour-text-primary);
+  font-size: 1.35rem;
+}
+
+.miles {
+  margin: 0.8rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--token-color-colour-border-minimal);
+  color: var(--token-color-colour-text-secondary);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  max-width: 16rem;
+}
+
+.milesValue {
+  color: var(--token-color-colour-brand-purple);
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+}
+
+@media (max-width: 719px) {
+  .body {
+    padding: 1.6rem;
+  }
+
+  .pricing {
+    width: 100%;
+  }
+}

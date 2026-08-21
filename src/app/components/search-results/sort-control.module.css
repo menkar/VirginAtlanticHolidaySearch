@@ -1,0 +1,27 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+}
+
+.label {
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: 1.4rem;
+  color: var(--token-color-colour-text-primary);
+}
+
+.select {
+  min-width: 22rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--token-color-colour-border-accessible);
+  background: var(--token-color-colour-surface-elevation-0);
+  color: var(--token-color-colour-text-primary);
+  font: inherit;
+  font-size: 1.4rem;
+}
+
+.select:focus {
+  outline: 2px solid var(--token-color-colour-brand-purple);
+  outline-offset: 1px;
+}

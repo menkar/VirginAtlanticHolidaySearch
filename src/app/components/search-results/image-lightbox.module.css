@@ -1,0 +1,140 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(3, 12, 22, 0.82);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, 100%);
+  max-height: min(92vh, 900px);
+  background: var(--token-color-colour-surface-elevation-0);
+  border: 1px solid var(--token-color-colour-border-inverted-decorative);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.6rem;
+  border-bottom: 1px solid var(--token-color-colour-border-minimal);
+  background: var(--token-color-colour-background-secondary);
+}
+
+.title {
+  margin: 0;
+  flex: 1 1 16rem;
+  min-width: 0;
+  font-family: "Gotham, Gotham-Medium", sans-serif;
+  font-size: 1.5rem;
+  color: var(--token-color-colour-brand-purple);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toolBtn,
+.closeBtn,
+.toolLink {
+  appearance: none;
+  border: 1px solid var(--token-color-colour-border-accessible);
+  background: var(--token-color-colour-surface-elevation-0);
+  color: var(--token-color-colour-text-primary);
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  min-height: 3.6rem;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolBtn:hover,
+.closeBtn:hover,
+.toolLink:hover,
+.toolBtn:focus-visible,
+.closeBtn:focus-visible,
+.toolLink:focus-visible {
+  border-color: var(--token-color-colour-brand-purple);
+}
+
+.toolBtn:focus-visible,
+.closeBtn:focus-visible,
+.toolLink:focus-visible {
+  outline: 2px solid var(--token-color-colour-brand-purple);
+  outline-offset: 2px;
+}
+
+.closeBtn {
+  background: var(--token-color-colour-brand-red);
+  border-color: var(--token-color-colour-brand-red);
+  color: var(--token-color-colour-text-inverted-primary);
+}
+
+.closeBtn:hover,
+.closeBtn:focus-visible {
+  background: var(--token-color-colour-text-error);
+  border-color: var(--token-color-colour-text-error);
+}
+
+.stage {
+  flex: 1;
+  min-height: 240px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  background: #111820;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fullImage {
+  display: block;
+  max-width: 100%;
+  max-height: min(70vh, 720px);
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .dialog {
+    width: 100%;
+    max-height: 100vh;
+    height: 100vh;
+  }
+
+  .title {
+    white-space: normal;
+  }
+
+  .fullImage {
+    max-height: none;
+    width: 100%;
+  }
+}
